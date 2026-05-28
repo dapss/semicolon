@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>; | Semicolon Cafe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        mono: ['"Space Mono"', 'monospace'],
+                    },
+                    colors: {
+                        dark: '#0a0a0a',
+                        light: '#f5f5f5',
+                        gray: {
+                            400: '#9ca3af',
+                            500: '#6b7280',
+                            600: '#4b5563',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-dark text-light font-mono selection:bg-light selection:text-dark overflow-x-hidden">
+
+    <!-- Custom Cursor -->
+    <div id="custom-cursor" class="fixed w-4 h-4 bg-light rounded-full pointer-events-none mix-blend-difference z-[100] transform -translate-x-1/2 -translate-y-1/2 transition-transform duration-100 ease-out hidden md:block"></div>
+    <div id="custom-cursor-follower" class="fixed w-10 h-10 border border-light rounded-full pointer-events-none mix-blend-difference z-[99] transform -translate-x-1/2 -translate-y-1/2 transition-all duration-300 ease-out hidden md:block"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 mix-blend-difference px-8 py-6 flex justify-between items-center transition-all duration-300" id="navbar">
+        <a href="#" class="text-4xl font-bold hover:scale-110 transition-transform cursor-hover">;</a>
+        <div class="hidden md:flex gap-8 text-sm uppercase tracking-widest">
+            <a href="#about" class="hover:line-through cursor-hover">About</a>
+            <a href="#menu" class="hover:line-through cursor-hover">Menu</a>
+            <a href="#visit" class="hover:line-through cursor-hover">Visit</a>
+        </div>
+        <button class="md:hidden text-2xl z-50 cursor-hover" id="mobile-menu-btn">☰</button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-dark z-40 flex flex-col items-center justify-center gap-8 text-2xl uppercase tracking-widest transform translate-y-full transition-transform duration-500 ease-in-out">
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#menu" class="mobile-link">Menu</a>
+        <a href="#visit" class="mobile-link">Visit</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen w-full flex items-center justify-center overflow-hidden bg-dark parallax-container">
+        <div class="parallax-bg absolute top-[-20%] left-0 w-full h-[140%] z-0 opacity-40 bg-center bg-cover grayscale" style="background-image: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2047&auto=format&fit=crop');"></div>
+        <div class="z-10 text-center parallax-content mix-blend-difference">
+            <h1 class="text-8xl md:text-[12rem] font-bold leading-none mb-4 cursor-hover tracking-tighter">semicolon</h1>
+            <p class="text-xl md:text-2xl uppercase tracking-[0.5em] font-light">pause & continue</p>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce cursor-hover mix-blend-difference">
+            <p class="text-xs uppercase tracking-widest mb-2 opacity-70">Scroll</p>
+            <div class="w-[1px] h-12 bg-light mx-auto"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 px-8 md:px-24 bg-light text-dark relative reveal-section min-h-screen flex items-center">
+        <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div class="text-center md:text-right text-8xl md:text-[15rem] font-bold opacity-10 cursor-hover">
+                ;
+            </div>
+            <div>
+                <h2 class="text-4xl mb-8 uppercase tracking-widest font-bold">The Pause</h2>
+                <p class="text-lg leading-relaxed mb-6">
+                    In literature, a semicolon is used when an author could've ended a sentence, but chose not to. The author is you, and the sentence is your life.
+                </p>
+                <p class="text-lg leading-relaxed opacity-70">
+                    We offer a minimalist space for reflection. A monochrome sanctuary free from the noise. Just exceptional coffee and the space to breathe.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Parallax Break -->
+    <section class="h-[60vh] relative overflow-hidden flex items-center justify-center bg-dark parallax-container">
+        <!-- Make background taller to allow for downward translation -->
+        <div class="parallax-bg absolute top-[-50%] left-0 w-full h-[200%] z-0 bg-center bg-cover grayscale" style="background-image: url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=2071&auto=format&fit=crop');"></div>
+        <div class="z-10 bg-dark/70 px-12 py-8 backdrop-blur-sm border border-light/20 cursor-hover transition-colors duration-300 hover:bg-light/90 hover:text-dark hover:border-dark/20 text-light">
+            <h3 class="text-3xl uppercase tracking-widest">Black & White</h3>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-32 px-8 md:px-24 bg-dark text-light relative reveal-section min-h-screen flex flex-col justify-center">
+        <div class="max-w-5xl mx-auto w-full">
+            <h2 class="text-5xl mb-20 text-center uppercase tracking-widest font-bold cursor-hover mix-blend-difference">Menu</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-20">
+                <!-- Coffee -->
+                <div class="space-y-12">
+                    <h3 class="text-2xl border-b border-light/30 pb-4 mb-8 uppercase tracking-widest">Coffee</h3>
+
+                    <div class="menu-item cursor-hover group">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <span class="text-xl group-hover:pl-4 transition-all duration-300">Black</span>
+                            <span class="text-lg">4</span>
+                        </div>
+                        <p class="text-sm opacity-50">Single origin filter, no milk, no sugar</p>
+                    </div>
+
+                    <div class="menu-item cursor-hover group">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <span class="text-xl group-hover:pl-4 transition-all duration-300">White</span>
+                            <span class="text-lg">5</span>
+                        </div>
+                        <p class="text-sm opacity-50">Espresso with steamed milk</p>
+                    </div>
+
+                    <div class="menu-item cursor-hover group">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <span class="text-xl group-hover:pl-4 transition-all duration-300">Cold Brew</span>
+                            <span class="text-lg">6</span>
+                        </div>
+                        <p class="text-sm opacity-50">12-hour steep, served over ice</p>
+                    </div>
+                </div>
+
+                <!-- Not Coffee -->
+                <div class="space-y-12">
+                    <h3 class="text-2xl border-b border-light/30 pb-4 mb-8 uppercase tracking-widest">Not Coffee</h3>
+
+                    <div class="menu-item cursor-hover group">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <span class="text-xl group-hover:pl-4 transition-all duration-300">Matcha</span>
+                            <span class="text-lg">6</span>
+                        </div>
+                        <p class="text-sm opacity-50">Ceremonial grade, whisked to order</p>
+                    </div>
+
+                    <div class="menu-item cursor-hover group">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <span class="text-xl group-hover:pl-4 transition-all duration-300">Chai</span>
+                            <span class="text-lg">5</span>
+                        </div>
+                        <p class="text-sm opacity-50">Spiced black tea, milk</p>
+                    </div>
+
+                    <div class="menu-item cursor-hover group">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <span class="text-xl group-hover:pl-4 transition-all duration-300">Sparkling</span>
+                            <span class="text-lg">3</span>
+                        </div>
+                        <p class="text-sm opacity-50">Carbonated water, lemon slice</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Visit -->
+    <footer id="visit" class="py-24 px-8 bg-light text-dark text-center border-t border-dark/10 reveal-section">
+        <h2 class="text-7xl font-bold mb-12 hover:scale-110 transition-transform cursor-hover inline-block">;</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-4xl mx-auto mb-16 text-left md:text-center">
+            <div>
+                <h4 class="font-bold uppercase tracking-widest mb-4">Location</h4>
+                <p class="opacity-70">123 Monochrome Ave</p>
+                <p class="opacity-70">District 9, Noir City</p>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-widest mb-4">Hours</h4>
+                <p class="opacity-70">Mon - Fri: 7am - 5pm</p>
+                <p class="opacity-70">Sat - Sun: 8am - 4pm</p>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-widest mb-4">Social</h4>
+                <a href="#" class="inline-block opacity-70 hover:opacity-100 hover:line-through mb-2 cursor-hover mr-4 md:mr-0 md:block">Instagram</a>
+                <a href="#" class="inline-block opacity-70 hover:opacity-100 hover:line-through cursor-hover md:block">Twitter</a>
+            </div>
+        </div>
+        <p class="text-sm opacity-50 tracking-widest uppercase">&copy; 2024 Semicolon Cafe. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

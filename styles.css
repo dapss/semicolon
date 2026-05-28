@@ -1,0 +1,102 @@
+/* Base styles to hide default cursor and manage smooth scrolling */
+body.custom-cursor-active,
+body.custom-cursor-active * {
+    cursor: none !important; /* Hide default cursor to use custom one */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #4b5563;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #f5f5f5;
+}
+
+/* Custom Cursor Effects */
+.cursor-hover:hover ~ #custom-cursor {
+    transform: translate(-50%, -50%) scale(2);
+    background-color: transparent;
+    border: 1px solid #f5f5f5;
+}
+
+.cursor-hover:hover ~ #custom-cursor-follower {
+    transform: translate(-50%, -50%) scale(0.5);
+    background-color: #f5f5f5;
+}
+
+/* Hover class to trigger JS effects */
+.hover-active {
+    /* Styles handled by JS, but class marks target */
+}
+
+/* Reveal Animations */
+.reveal-section {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.reveal-section.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Menu underline animations */
+.menu-item {
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: #f5f5f5;
+    transform: translateX(-100%);
+    transition: transform 0.5s ease-out;
+}
+
+.menu-item:hover::after {
+    transform: translateX(0);
+}
+
+/* Mobile Nav Links */
+.mobile-link {
+    position: relative;
+    padding: 0.5rem;
+}
+
+.mobile-link::before {
+    content: ';';
+    position: absolute;
+    left: -20px;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.mobile-link:hover::before {
+    opacity: 1;
+    left: -30px;
+}
